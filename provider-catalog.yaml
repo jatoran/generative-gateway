@@ -1,0 +1,30 @@
+openrouter:
+  display_name: OpenRouter
+  enabled: true
+  active_plan: default
+  ops: [chat, complete, embed, models]
+  env_keys:
+    api_key: OPENROUTER_API_KEY
+  limits:
+    tps: 10
+    rpm: 600
+    burst: 20
+    monthly_cap: 100.0
+  features:
+    tool_use: true
+    json_mode: true
+    vision: false
+  pricing_source_urls:
+    - https://openrouter.ai/api/v1/models
+  # Additional upstream accounts, each pointing at the env var holding its key.
+  # Usually unnecessary: any OPENROUTER_API_KEY_<NAME> var in .env is discovered
+  # automatically and named <name>, so a second account needs no edit here. Use
+  # this only to give an account a name that differs from its env var, e.g.
+  #
+  #   plans:
+  #     work:
+  #       env_keys:
+  #         api_key: OPENROUTER_API_KEY_WORK
+  #
+  # Keys are only ever read from the environment; never put one in this file.
+  plans: {}

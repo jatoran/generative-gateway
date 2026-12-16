@@ -1,0 +1,23 @@
+services:
+  gateway:
+    build: .
+    image: gen-gateway:dev
+    ports:
+      - "8190:8190"
+    env_file:
+      - .env
+    environment:
+      - PORT=8190
+    volumes:
+      - ./:/app
+  frontend:
+    build:
+      context: ./apps/frontend
+    image: gen-frontend:dev
+    ports:
+      - "4310:4310"
+    environment:
+      - NEXT_PUBLIC_API_BASE_URL=http://localhost:8190
+      - NEXT_PUBLIC_PROJECT_ID=myapp
+    depends_on:
+      - gateway

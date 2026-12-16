@@ -1,0 +1,57 @@
+# === OS Files ===
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# === VS Code ===
+.vscode/
+*.code-workspace
+
+# === Secrets ===
+.env
+.env.*
+!.env.example
+
+# === Node.js ===
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# === Python ===
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+env/
+venv/
+.local_venv/
+*.egg-info/
+
+# === Logs ===
+*.log
+
+# === Build / Dist ===
+dist/
+build/
+out/
+
+# === JetBrains IDEs ===
+.idea/
+*.iml
+
+# === Databases ===
+# Local usage, pricing and session history; it can grow to several GB.
+genai.db
+genai.db-wal
+genai.db-shm
+
+# === Local working files ===
+.swe-mux/
+.trash/
+.claude/
+.pytest_cache/
+.venv/
+
+# Rolled application logs (durable, but never committed)
+logs/

@@ -1,0 +1,4969 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Generative Gateway",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/{path}": {
+      "options": {
+        "summary": "Cors Preflight",
+        "operationId": "cors_preflight__path__options",
+        "parameters": [
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Path"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/chat": {
+      "post": {
+        "tags": [
+          "chat"
+        ],
+        "summary": "Chat completion",
+        "description": "Chat-style completion over a list of messages. Supports optional tools, routing, JSON-mode, and SSE streaming when 'stream=true'. Requires 'X-Project-Id' header for most calls.",
+        "operationId": "chat_v1_chat_post",
+        "parameters": [
+          {
+            "name": "X-Project-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Project-Id"
+            }
+          },
+          {
+            "name": "X-Api-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          },
+          {
+            "name": "X-Signature",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Signature"
+            }
+          },
+          {
+            "name": "X-AB-Bucket",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Ab-Bucket"
+            }
+          },
+          {
+            "name": "X-Provider-Api-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Provider-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/chat/test-stream": {
+      "get": {
+        "tags": [
+          "testing"
+        ],
+        "summary": "Test streaming endpoint",
+        "description": "Returns a mock SSE stream for testing streaming clients. No authentication required.",
+        "operationId": "chat_test_stream_v1_chat_test_stream_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/complete": {
+      "post": {
+        "tags": [
+          "completion"
+        ],
+        "summary": "Text completion",
+        "description": "Legacy single-prompt text completion. Prefer '/v1/chat' for multi-turn interactions. Requires 'X-Project-Id' header for most calls.",
+        "operationId": "complete_v1_complete_post",
+        "parameters": [
+          {
+            "name": "X-Project-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Project-Id"
+            }
+          },
+          {
+            "name": "X-Api-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          },
+          {
+            "name": "X-Signature",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Signature"
+            }
+          },
+          {
+            "name": "X-Provider-Api-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Provider-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompleteRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompleteResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/embeddings": {
+      "post": {
+        "tags": [
+          "embeddings"
+        ],
+        "summary": "Text embeddings",
+        "description": "Generate vector embeddings for input texts. Requires 'X-Project-Id' header for most calls.",
+        "operationId": "embeddings_v1_embeddings_post",
+        "parameters": [
+          {
+            "name": "X-Project-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Project-Id"
+            }
+          },
+          {
+            "name": "X-Provider-Api-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Provider-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmbeddingsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmbeddingsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/models/{model_id}/capabilities": {
+      "get": {
+        "tags": [
+          "models"
+        ],
+        "summary": "Get model file capabilities",
+        "description": "Get supported file attachment types for a model (vision, PDF, etc.)",
+        "operationId": "model_capabilities_endpoint_v1_models__model_id__capabilities_get",
+        "parameters": [
+          {
+            "name": "model_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Model Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/providers": {
+      "get": {
+        "tags": [
+          "providers"
+        ],
+        "summary": "List providers",
+        "description": "List all configured LLM providers with their capabilities, limits, and enabled status.",
+        "operationId": "providers_v1_providers_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/models/aliases": {
+      "get": {
+        "tags": [
+          "models"
+        ],
+        "summary": "List model aliases",
+        "description": "Returns a mapping of model IDs to their registered aliases/nicknames.",
+        "operationId": "model_aliases_v1_models_aliases_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/models/resolve": {
+      "post": {
+        "tags": [
+          "models"
+        ],
+        "summary": "Resolve model name",
+        "description": "Resolve a human-entered name to a canonical model ID using alias tables and fuzzy matching.",
+        "operationId": "model_resolve_v1_models_resolve_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "type": "object",
+                "title": "Body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/models": {
+      "get": {
+        "tags": [
+          "models"
+        ],
+        "summary": "List models",
+        "description": "List all available models with pricing, capabilities, and metadata. Each entry carries its output modalities and the gateway route that serves it ('endpoint'). Supports filtering by vendor, output modality, name search, ordering, and pagination.",
+        "operationId": "models_v1_models_get",
+        "parameters": [
+          {
+            "name": "vendor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Vendor"
+            }
+          },
+          {
+            "name": "contains",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Contains"
+            }
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Order"
+            }
+          },
+          {
+            "name": "modality",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Modality"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 2000,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/estimate": {
+      "post": {
+        "tags": [
+          "billing"
+        ],
+        "summary": "Cost estimate",
+        "description": "Estimate cost for a hypothetical request based on tokens and pricing without executing it.",
+        "operationId": "estimate_v1_estimate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EstimateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EstimateResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/projects/usage": {
+      "get": {
+        "tags": [
+          "projects",
+          "usage"
+        ],
+        "summary": "Project usage rollups",
+        "description": "List projects with aggregate usage, cost, and recency metrics.",
+        "operationId": "projects_usage_endpoint_v1_projects_usage_get",
+        "parameters": [
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "recent",
+              "title": "Sort"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 100,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/usage/recent": {
+      "get": {
+        "tags": [
+          "usage"
+        ],
+        "summary": "Recent usage events",
+        "description": "Get recent usage events for a project with cursor-based pagination.",
+        "operationId": "usage_recent_endpoint_v1_usage_recent_get",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/usage/summary": {
+      "get": {
+        "tags": [
+          "usage"
+        ],
+        "summary": "Usage summary",
+        "description": "Get aggregated usage summary grouped by specified dimensions (provider, model, day, hour, project, api_key).",
+        "operationId": "usage_summary_endpoint_v1_usage_summary_get",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "group_by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "provider,model",
+              "title": "Group By"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "From"
+            }
+          },
+          {
+            "name": "from_",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "From "
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "To"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/usage/query": {
+      "post": {
+        "tags": [
+          "usage"
+        ],
+        "summary": "Query usage",
+        "description": "Execute a custom usage query with filters and aggregations.",
+        "operationId": "usage_query_endpoint_v1_usage_query_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "type": "object",
+                "title": "Body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/usage/external": {
+      "get": {
+        "tags": [
+          "usage"
+        ],
+        "summary": "Estimated external OpenRouter spending",
+        "description": "Account spending not accounted for by gateway calls. Includes hourly estimates, account coverage, collection gaps, and billing adjustments. Costs only; never creates requests or tokens.",
+        "operationId": "external_usage_endpoint_v1_usage_external_get",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "From"
+            }
+          },
+          {
+            "name": "from_",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "From "
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "To"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/limits/effective": {
+      "get": {
+        "tags": [
+          "limits"
+        ],
+        "summary": "Get effective limits",
+        "description": "Get the effective rate limits and budget constraints for a project/model combination.",
+        "operationId": "limits_effective_v1_limits_effective_get",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "model_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Model Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/cost/model": {
+      "get": {
+        "tags": [
+          "cost"
+        ],
+        "summary": "Model pricing table",
+        "description": "Get pricing information for all models with normalized cost per 1K tokens.",
+        "operationId": "cost_model_v1_cost_model_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sessions": {
+      "get": {
+        "tags": [
+          "sessions"
+        ],
+        "summary": "List sessions",
+        "description": "List all conversation sessions for a project, ordered by most recent.",
+        "operationId": "list_sessions_endpoint_v1_sessions_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "X-Project-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "X-Project-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response List Sessions Endpoint V1 Sessions Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sessions/{session_id}": {
+      "get": {
+        "tags": [
+          "sessions"
+        ],
+        "summary": "Get session history",
+        "description": "Get full conversation history for a session.",
+        "operationId": "get_session_endpoint_v1_sessions__session_id__get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "X-Project-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "X-Project-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "sessions"
+        ],
+        "summary": "Delete session",
+        "description": "Delete a conversation session and all its messages.",
+        "operationId": "delete_session_endpoint_v1_sessions__session_id__delete",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "X-Project-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "X-Project-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/realtime/connect": {
+      "get": {
+        "tags": [
+          "realtime"
+        ],
+        "summary": "Realtime connection (not implemented)",
+        "description": "Placeholder for future WebSocket realtime endpoint. Currently returns 501.",
+        "operationId": "realtime_connect_v1_realtime_connect_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/decisions": {
+      "post": {
+        "tags": [
+          "modalities"
+        ],
+        "summary": "Structured decision",
+        "description": "Ask a decisions model (for example 'typesafe/jev-1.13') one or more typed questions about a piece of state. Returns a typed answer per question - a probability, a chosen option, or a score - rather than text. Decisions models are rejected by /v1/chat: they are served by a different upstream endpoint.",
+        "operationId": "decisions_v1_decisions_post",
+        "parameters": [
+          {
+            "name": "X-Project-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Project-Id"
+            }
+          },
+          {
+            "name": "X-Api-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          },
+          {
+            "name": "X-Signature",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Signature"
+            }
+          },
+          {
+            "name": "X-Provider-Api-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Provider-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecisionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DecisionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/rerank": {
+      "post": {
+        "tags": [
+          "modalities"
+        ],
+        "summary": "Rerank documents",
+        "description": "Score a list of documents against a query with a dedicated rerank model. Returns the documents ordered most relevant first.",
+        "operationId": "rerank_v1_rerank_post",
+        "parameters": [
+          {
+            "name": "X-Project-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Project-Id"
+            }
+          },
+          {
+            "name": "X-Api-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          },
+          {
+            "name": "X-Signature",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Signature"
+            }
+          },
+          {
+            "name": "X-Provider-Api-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Provider-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RerankRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RerankResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/audio/speech": {
+      "post": {
+        "tags": [
+          "modalities"
+        ],
+        "summary": "Text to speech",
+        "description": "Synthesize speech with a dedicated TTS model. Returns base64 audio alongside the gateway's cost and correlation fields. Most providers require an explicit 'voice'; one that does not recognize the voice lists the ones it accepts in the error.",
+        "operationId": "speech_v1_audio_speech_post",
+        "parameters": [
+          {
+            "name": "X-Project-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Project-Id"
+            }
+          },
+          {
+            "name": "X-Api-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          },
+          {
+            "name": "X-Signature",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Signature"
+            }
+          },
+          {
+            "name": "X-Provider-Api-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Provider-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpeechRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpeechResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/audio/transcriptions": {
+      "post": {
+        "tags": [
+          "modalities"
+        ],
+        "summary": "Speech to text",
+        "description": "Transcribe base64-encoded audio with a dedicated ASR model. These models bill by audio second, not by token, and the billed duration is returned.",
+        "operationId": "transcriptions_v1_audio_transcriptions_post",
+        "parameters": [
+          {
+            "name": "X-Project-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Project-Id"
+            }
+          },
+          {
+            "name": "X-Api-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          },
+          {
+            "name": "X-Signature",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Signature"
+            }
+          },
+          {
+            "name": "X-Provider-Api-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Provider-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TranscriptionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TranscriptionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/images": {
+      "post": {
+        "tags": [
+          "modalities"
+        ],
+        "summary": "Generate images",
+        "description": "Generate images with a dedicated image model. Image models also answer on /v1/chat, which returns the result in output.images; this route exists for the size, count, and provider-specific options chat has no place for.",
+        "operationId": "images_v1_images_post",
+        "parameters": [
+          {
+            "name": "X-Project-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Project-Id"
+            }
+          },
+          {
+            "name": "X-Api-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          },
+          {
+            "name": "X-Signature",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Signature"
+            }
+          },
+          {
+            "name": "X-Provider-Api-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Provider-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImageRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImageResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/videos": {
+      "post": {
+        "tags": [
+          "modalities"
+        ],
+        "summary": "Submit a video generation job",
+        "description": "Submit an asynchronous video generation job and return its id immediately. Poll GET /v1/videos/{job_id} until status is 'completed', then download from the returned content URLs. The gateway does not poll on the caller's behalf: a generation runs for minutes.",
+        "operationId": "videos_create_v1_videos_post",
+        "parameters": [
+          {
+            "name": "X-Project-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Project-Id"
+            }
+          },
+          {
+            "name": "X-Api-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          },
+          {
+            "name": "X-Signature",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Signature"
+            }
+          },
+          {
+            "name": "X-Provider-Api-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Provider-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VideoRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoJob"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/videos/{job_id}": {
+      "get": {
+        "tags": [
+          "modalities"
+        ],
+        "summary": "Poll a video generation job",
+        "description": "Return the current state of a video job. Once status is 'completed' the response carries gateway download URLs and the job's cost, and that cost is recorded to the project ledger exactly once.",
+        "operationId": "videos_get_v1_videos__job_id__get",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          },
+          {
+            "name": "X-Project-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Project-Id"
+            }
+          },
+          {
+            "name": "X-Provider-Api-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Provider-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoJob"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/videos/{job_id}/content": {
+      "get": {
+        "tags": [
+          "modalities"
+        ],
+        "summary": "Download a generated video",
+        "description": "Stream the finished video for a completed job. The upstream content URLs are not presigned, so this hop is proxied rather than redirected: handing the caller a URL that needs the upstream key would mean handing out the key.",
+        "operationId": "videos_content_v1_videos__job_id__content_get",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          },
+          {
+            "name": "index",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0,
+              "title": "Index"
+            }
+          },
+          {
+            "name": "X-Project-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Project-Id"
+            }
+          },
+          {
+            "name": "X-Provider-Api-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Provider-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/openai/v1/chat/completions": {
+      "post": {
+        "tags": [
+          "openai-compat"
+        ],
+        "summary": "OpenAI-compatible chat completions (transparent passthrough)",
+        "description": "Forwards the request body to OpenRouter without modelling it, and returns the upstream response verbatim - including error bodies, status codes, and Retry-After. Authenticate with a gateway project key as 'Authorization: Bearer <key>'. Send 'X-Provider-Api-Key' to bill your own OpenRouter key instead of the gateway's. No retries, no model substitution, no session persistence, no default injection.",
+        "operationId": "chat_completions_openai_v1_chat_completions_post",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "name": "X-Project-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Project-Id"
+            }
+          },
+          {
+            "name": "X-Provider-Api-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Provider-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/openai/v1/models": {
+      "get": {
+        "tags": [
+          "openai-compat"
+        ],
+        "summary": "OpenAI-compatible model list",
+        "description": "The model catalog in OpenRouter's own envelope: {\"data\": [...]} with bare model ids, pricing, supported_parameters, and architecture. Distinct from GET /v1/models, which serves the gateway's own {\"models\": [...]} shape to the dashboard.",
+        "operationId": "models_openai_v1_models_get",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "name": "X-Project-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Project-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/catalog/reload": {
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Reload provider catalog",
+        "description": "Reload the provider catalog from disk configuration.",
+        "operationId": "admin_catalog_reload_v1_admin_catalog_reload_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/pricing/refresh": {
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Refresh model pricing",
+        "description": "Fetch latest model pricing from OpenRouter and update the local database.",
+        "operationId": "admin_pricing_refresh_v1_admin_pricing_refresh_post",
+        "parameters": [
+          {
+            "name": "provider",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "openrouter",
+              "title": "Provider"
+            }
+          },
+          {
+            "name": "full",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Full"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/provider/accounts": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Upstream account credit balances",
+        "description": "Credit balance, spend limit, and rollups for every OpenRouter account this gateway holds a key for. One entry per configured key. Cached briefly; pass refresh=true to bypass. Never returns an API key - only OpenRouter's own masked label.",
+        "operationId": "admin_provider_accounts_v1_admin_provider_accounts_get",
+        "parameters": [
+          {
+            "name": "refresh",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Refresh"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/ab/assign": {
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "A/B experiment assignment",
+        "description": "Assign a project to an A/B experiment bucket based on consistent hashing.",
+        "operationId": "admin_ab_assign_v1_admin_ab_assign_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "type": "object",
+                "title": "Body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/config": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Get gateway configuration",
+        "description": "Get current gateway configuration including providers and environment status.",
+        "operationId": "admin_config_v1_admin_config_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/budgets/set": {
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Set project budget",
+        "description": "Set daily spending limits for a project.",
+        "operationId": "admin_budgets_set_v1_admin_budgets_set_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "type": "object",
+                "title": "Body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/projects/credentials": {
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Set project credentials",
+        "description": "Set API key and/or HMAC secret for project authentication.",
+        "operationId": "admin_projects_credentials_v1_admin_projects_credentials_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "type": "object",
+                "title": "Body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/refresh/status": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Get refresh status",
+        "description": "Get the last pricing refresh timestamp.",
+        "operationId": "refresh_status_v1_admin_refresh_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/projects/create": {
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Create project",
+        "description": "Create a new project with optional roles.",
+        "operationId": "admin_projects_create_v1_admin_projects_create_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "type": "object",
+                "title": "Body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/projects/disable": {
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Disable project",
+        "description": "Disable a project, preventing further API usage.",
+        "operationId": "admin_projects_disable_v1_admin_projects_disable_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "type": "object",
+                "title": "Body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/metrics": {
+      "get": {
+        "summary": "Metrics Ep",
+        "operationId": "metrics_ep_metrics_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/healthz": {
+      "get": {
+        "summary": "Healthz",
+        "operationId": "healthz_healthz_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AudioPart": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type",
+            "description": "Content type identifier.",
+            "default": "input_audio"
+          },
+          "input_audio": {
+            "$ref": "#/components/schemas/InputAudio",
+            "description": "Audio data specification."
+          }
+        },
+        "type": "object",
+        "required": [
+          "input_audio"
+        ],
+        "title": "AudioPart",
+        "description": "Audio content part for models with audio input support."
+      },
+      "ChatMessage": {
+        "properties": {
+          "role": {
+            "type": "string",
+            "title": "Role",
+            "description": "Role of the speaker: typically 'user', 'assistant', or 'system'."
+          },
+          "content": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/TextPart"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ImagePart"
+                    },
+                    {
+                      "$ref": "#/components/schemas/FilePart"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AudioPart"
+                    },
+                    {
+                      "additionalProperties": true,
+                      "type": "object"
+                    }
+                  ]
+                },
+                "type": "array"
+              }
+            ],
+            "title": "Content",
+            "description": "Message content. Can be a string or array of content parts (text, images, files)."
+          }
+        },
+        "type": "object",
+        "required": [
+          "role",
+          "content"
+        ],
+        "title": "ChatMessage",
+        "description": "A single chat message in the conversation transcript."
+      },
+      "ChatRequest": {
+        "properties": {
+          "provider": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provider",
+            "description": "Upstream provider to route to. Default: 'openrouter'.",
+            "default": "openrouter"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model",
+            "description": "Model identifier or 'auto' for dynamic selection.",
+            "default": "auto"
+          },
+          "messages": {
+            "items": {
+              "$ref": "#/components/schemas/ChatMessage"
+            },
+            "type": "array",
+            "title": "Messages",
+            "description": "Ordered list of chat messages forming the conversation context."
+          },
+          "tools": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tools",
+            "description": "Optional tool/function definitions (OpenAI-style) available to the model."
+          },
+          "tool_choice": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tool Choice",
+            "description": "Optional tool selection strategy: 'auto', 'none', or {type: 'function', function: {name: 'tool_name'}} to force a specific tool."
+          },
+          "temperature": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 2.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Temperature",
+            "description": "Sampling temperature. Higher values produce more diverse output.",
+            "default": 0.2
+          },
+          "max_output_tokens": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Output Tokens",
+            "description": "Upper bound on tokens generated in the response. Omit to use the model's own maximum; reasoning tokens are drawn from this same budget, so pin it only when a smaller answer is wanted."
+          },
+          "json_mode": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Json Mode",
+            "description": "When true, enforces valid JSON output from the model.",
+            "default": false
+          },
+          "routing": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Routing",
+            "description": "Routing policy hints: e.g. {'allow': [...], 'max_hops': 1, 'hedge_after_ms': 0}."
+          },
+          "stream": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stream",
+            "description": "When true, streams Server-Sent Events (SSE) tokens instead of a single response.",
+            "default": false
+          },
+          "tags": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tags",
+            "description": "Optional arbitrary tags for analytics/usage attribution."
+          },
+          "dry_run": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dry Run",
+            "description": "When true, estimates tokens and cost without calling upstream.",
+            "default": false
+          },
+          "web_search": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Web Search",
+            "description": "When true, enables web search grounding via OpenRouter's :online feature.",
+            "default": false
+          },
+          "system_prompt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "System Prompt",
+            "description": "Optional system prompt to prepend to the conversation."
+          },
+          "session_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Session Id",
+            "description": "Optional session ID for conversation continuity. If provided, loads existing messages. If not, creates new session."
+          },
+          "response_format": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResponseFormat"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional response format for structured outputs. When provided, model output is constrained to match the JSON schema."
+          },
+          "thinking": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Thinking",
+            "description": "Extended reasoning configuration. Unified interface for all thinking/reasoning models:\n        \n        Options (pick one):\n        - {\"enabled\": true} - Enable reasoning with defaults\n        - {\"effort\": \"high\"} - Control reasoning depth: xhigh/high/medium/low/minimal/none\n        - {\"budget_tokens\": 10000} - Max tokens for reasoning\n        \n        Model-specific handling (automatic):\n        - DeepSeek: Uses :thinking model suffix\n        - Claude: Uses budget_tokens (effort mapped to token budget)\n        - Gemini 3, OpenAI o-series, Grok: Uses effort levels via reasoning param\n        \n        Query /v1/models/{id}/capabilities to check reasoning support for a model."
+          },
+          "modalities": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Modalities",
+            "description": "Output modalities to request. Use ['text', 'image'] for image generation models."
+          }
+        },
+        "type": "object",
+        "required": [
+          "messages"
+        ],
+        "title": "ChatRequest",
+        "description": "Request payload for chat-style completions with optional routing and tools.",
+        "examples": [
+          {
+            "max_output_tokens": 256,
+            "messages": [
+              {
+                "content": "What's the latest news in AI?",
+                "role": "user"
+              }
+            ],
+            "model": "openai/gpt-4o",
+            "provider": "openrouter",
+            "stream": false,
+            "system_prompt": "You are a helpful assistant.",
+            "temperature": 0.2,
+            "web_search": true
+          }
+        ]
+      },
+      "ChatResponse": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "title": "Request Id",
+            "description": "Server-generated request correlation ID."
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider",
+            "description": "Resolved upstream provider used for the call."
+          },
+          "model_used": {
+            "type": "string",
+            "title": "Model Used",
+            "description": "Resolved model identifier used for the call."
+          },
+          "output": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Output",
+            "description": "Assistant message payload (role, content, reasoning, finish_reason, optional tool calls and images). 'content' is always a string and may be empty when the model produced no visible text - check 'truncated'."
+          },
+          "annotations": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Annotations",
+            "description": "Web search citations when web_search=true. Array of url_citation objects."
+          },
+          "web_search_cost": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Web Search Cost",
+            "description": "Additional cost incurred for web search, if applicable."
+          },
+          "tokens_in": {
+            "type": "integer",
+            "title": "Tokens In",
+            "description": "Estimated input tokens for the request context."
+          },
+          "tokens_out": {
+            "type": "integer",
+            "title": "Tokens Out",
+            "description": "Estimated output tokens generated."
+          },
+          "usd_estimate": {
+            "type": "number",
+            "title": "Usd Estimate",
+            "description": "Estimated USD cost for the call."
+          },
+          "latency_ms": {
+            "type": "integer",
+            "title": "Latency Ms",
+            "description": "End-to-end latency in milliseconds."
+          },
+          "routing": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Routing",
+            "description": "Routing attempts and outcomes, if applicable."
+          },
+          "truncated": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Truncated",
+            "description": "True if the response was cut short rather than completed."
+          },
+          "truncation_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Truncation Reason",
+            "description": "Why the response was cut short: 'reasoning_budget_exhausted' (the reasoning phase consumed the whole output budget, so content is empty - retry with a larger max_output_tokens), 'max_output_tokens' (hit the requested cap mid-answer), 'content_filter', 'max_tokens_out' (gateway ceiling), or 'max_response_bytes'."
+          },
+          "estimates": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimates",
+            "description": "Present when dry_run=true: token and cost estimates."
+          },
+          "dry_run": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dry Run",
+            "description": "True if this response was generated in dry-run mode."
+          },
+          "session_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Session Id",
+            "description": "Session ID for this conversation. Use in subsequent requests to continue."
+          }
+        },
+        "type": "object",
+        "required": [
+          "request_id",
+          "provider",
+          "model_used",
+          "output",
+          "tokens_in",
+          "tokens_out",
+          "usd_estimate",
+          "latency_ms",
+          "routing"
+        ],
+        "title": "ChatResponse",
+        "description": "Response for chat completion requests."
+      },
+      "CompleteRequest": {
+        "properties": {
+          "provider": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provider",
+            "description": "Upstream provider.",
+            "default": "openrouter"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model",
+            "description": "Model identifier or 'auto'.",
+            "default": "auto"
+          },
+          "prompt": {
+            "type": "string",
+            "title": "Prompt",
+            "description": "Text prompt to complete."
+          },
+          "temperature": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 2.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Temperature",
+            "description": "Sampling temperature.",
+            "default": 0.2
+          },
+          "max_output_tokens": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Output Tokens",
+            "description": "Max generated tokens. Omit to use the model's own maximum."
+          },
+          "tags": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tags",
+            "description": "Optional analytics tags."
+          }
+        },
+        "type": "object",
+        "required": [
+          "prompt"
+        ],
+        "title": "CompleteRequest",
+        "description": "Request payload for legacy text completion over a single prompt.",
+        "examples": [
+          {
+            "max_output_tokens": 100,
+            "model": "auto",
+            "prompt": "Write a haiku about the moon.",
+            "provider": "openrouter",
+            "temperature": 0.3
+          }
+        ]
+      },
+      "CompleteResponse": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "title": "Request Id",
+            "description": "Server-generated request correlation ID."
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider",
+            "description": "Resolved upstream provider used for the call."
+          },
+          "model_used": {
+            "type": "string",
+            "title": "Model Used",
+            "description": "Resolved model identifier used for the call."
+          },
+          "output_text": {
+            "type": "string",
+            "title": "Output Text",
+            "description": "Generated text response."
+          },
+          "tokens_in": {
+            "type": "integer",
+            "title": "Tokens In",
+            "description": "Estimated input tokens."
+          },
+          "tokens_out": {
+            "type": "integer",
+            "title": "Tokens Out",
+            "description": "Estimated output tokens."
+          },
+          "usd_estimate": {
+            "type": "number",
+            "title": "Usd Estimate",
+            "description": "Estimated USD cost."
+          },
+          "latency_ms": {
+            "type": "integer",
+            "title": "Latency Ms",
+            "description": "End-to-end latency (ms)."
+          },
+          "routing": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Routing",
+            "description": "Routing attempts/outcomes, if any."
+          },
+          "truncated": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Truncated",
+            "description": "True if the response was cut short rather than completed."
+          },
+          "truncation_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Truncation Reason",
+            "description": "Why the response was cut short: 'reasoning_budget_exhausted', 'max_output_tokens', 'content_filter', 'max_tokens_out', or 'max_response_bytes'."
+          }
+        },
+        "type": "object",
+        "required": [
+          "request_id",
+          "provider",
+          "model_used",
+          "output_text",
+          "tokens_in",
+          "tokens_out",
+          "usd_estimate",
+          "latency_ms",
+          "routing"
+        ],
+        "title": "CompleteResponse",
+        "description": "Response for text completion requests."
+      },
+      "DecisionQuestion": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type",
+            "description": "Question type: 'noul', 'choice', or 'score'."
+          },
+          "instructions": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "items": {},
+                "type": "array"
+              }
+            ],
+            "title": "Instructions",
+            "description": "What to decide. A string for a single instruction, or a structured form."
+          },
+          "criteria": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "items": {},
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Criteria",
+            "description": "Required for 'choice' (a {key: description} record of options) and for 'score' (an ordered list of scale labels). Omitted for 'noul'."
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "instructions"
+        ],
+        "title": "DecisionQuestion",
+        "description": "One typed question for a decisions model.\n\n`type` selects the answer shape:\n  - `noul`   -> `{\"noul\": <P(true) as a float 0..1>}`. Takes instructions only.\n  - `choice` -> `{\"choice\": <key>, \"probabilities\": {...}, \"confidence\": n}`.\n                `criteria` is a `{key: description}` record of the options.\n  - `score`  -> `{\"score\": n, \"legend\": {...}, \"probabilities\": {...}}`.\n                `criteria` is an ordered list of scale labels, low to high."
+      },
+      "DecisionRequest": {
+        "properties": {
+          "provider": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provider",
+            "description": "Upstream provider.",
+            "default": "openrouter"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model",
+            "description": "Decisions model identifier, e.g. 'typesafe/jev-1.13'."
+          },
+          "state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "items": {},
+                "type": "array"
+              }
+            ],
+            "title": "State",
+            "description": "The context being judged: free text, a record, or a list of items."
+          },
+          "questions": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/DecisionQuestion"
+            },
+            "type": "object",
+            "title": "Questions",
+            "description": "Answer key -> question. The same keys come back in 'answers'."
+          },
+          "tags": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tags",
+            "description": "Optional analytics tags."
+          }
+        },
+        "type": "object",
+        "required": [
+          "model",
+          "state",
+          "questions"
+        ],
+        "title": "DecisionRequest",
+        "description": "Request payload for a structured-decision model.",
+        "examples": [
+          {
+            "model": "typesafe/jev-1.13",
+            "questions": {
+              "correct": {
+                "instructions": "Is the assistant's reply factually correct?",
+                "type": "noul"
+              },
+              "quality": {
+                "criteria": [
+                  "poor",
+                  "ok",
+                  "great"
+                ],
+                "instructions": "Rate the reply.",
+                "type": "score"
+              }
+            },
+            "state": "User asked whether 17 is prime. Assistant replied: yes."
+          }
+        ]
+      },
+      "DecisionResponse": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "title": "Request Id",
+            "description": "Server-generated request correlation ID."
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider",
+            "description": "Resolved upstream provider used for the call."
+          },
+          "model_used": {
+            "type": "string",
+            "title": "Model Used",
+            "description": "Resolved model identifier used for the call."
+          },
+          "answers": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Answers",
+            "description": "One entry per requested question key, shaped by that question's type."
+          },
+          "tokens_in": {
+            "type": "integer",
+            "title": "Tokens In",
+            "description": "Input tokens reported upstream."
+          },
+          "tokens_out": {
+            "type": "integer",
+            "title": "Tokens Out",
+            "description": "Output tokens reported upstream."
+          },
+          "usd_estimate": {
+            "type": "number",
+            "title": "Usd Estimate",
+            "description": "Cost in USD as reported upstream."
+          },
+          "latency_ms": {
+            "type": "integer",
+            "title": "Latency Ms",
+            "description": "End-to-end latency (ms)."
+          },
+          "routing": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Routing",
+            "description": "Routing attempts and outcomes."
+          },
+          "upstream_provider": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Upstream Provider",
+            "description": "Upstream vendor that served the call."
+          }
+        },
+        "type": "object",
+        "required": [
+          "request_id",
+          "provider",
+          "model_used",
+          "answers",
+          "tokens_in",
+          "tokens_out",
+          "usd_estimate",
+          "latency_ms",
+          "routing"
+        ],
+        "title": "DecisionResponse",
+        "description": "Typed answers from a decisions model."
+      },
+      "EmbeddingsRequest": {
+        "properties": {
+          "provider": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provider",
+            "description": "Upstream provider.",
+            "default": "openrouter"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model",
+            "description": "Embedding model identifier or 'auto'.",
+            "default": "auto"
+          },
+          "input": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Input",
+            "description": "List of input strings to embed."
+          },
+          "tags": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tags",
+            "description": "Optional analytics tags."
+          }
+        },
+        "type": "object",
+        "required": [
+          "input"
+        ],
+        "title": "EmbeddingsRequest",
+        "description": "Request payload for generating vector embeddings for texts.",
+        "examples": [
+          {
+            "input": [
+              "alpha",
+              "beta"
+            ],
+            "model": "auto",
+            "provider": "openrouter"
+          }
+        ]
+      },
+      "EmbeddingsResponse": {
+        "properties": {
+          "vectors": {
+            "items": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Vectors",
+            "description": "List of embedding vectors, one per input text."
+          },
+          "model_used": {
+            "type": "string",
+            "title": "Model Used",
+            "description": "Resolved embedding model identifier."
+          },
+          "usd_estimate": {
+            "type": "number",
+            "title": "Usd Estimate",
+            "description": "Estimated USD cost for the embedding call."
+          }
+        },
+        "type": "object",
+        "required": [
+          "vectors",
+          "model_used",
+          "usd_estimate"
+        ],
+        "title": "EmbeddingsResponse",
+        "description": "Embedding vectors and metadata."
+      },
+      "EstimateRequest": {
+        "properties": {
+          "provider": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provider",
+            "description": "Upstream provider.",
+            "default": "openrouter"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model",
+            "description": "Model identifier.",
+            "default": "auto"
+          },
+          "input_tokens": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Input Tokens",
+            "description": "Projected input tokens.",
+            "default": 0
+          },
+          "output_tokens": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Output Tokens",
+            "description": "Projected output tokens.",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "title": "EstimateRequest",
+        "description": "Estimate cost for a hypothetical request without executing it.",
+        "examples": [
+          {
+            "input_tokens": 1000,
+            "model": "openrouter/openai/gpt-4.1-mini",
+            "output_tokens": 1000,
+            "provider": "openrouter"
+          }
+        ]
+      },
+      "EstimateResponse": {
+        "properties": {
+          "provider": {
+            "type": "string",
+            "title": "Provider",
+            "description": "Provider used for pricing lookup."
+          },
+          "model": {
+            "type": "string",
+            "title": "Model",
+            "description": "Model used for pricing lookup."
+          },
+          "tokens_in": {
+            "type": "integer",
+            "title": "Tokens In",
+            "description": "Input tokens used in estimation."
+          },
+          "tokens_out": {
+            "type": "integer",
+            "title": "Tokens Out",
+            "description": "Output tokens used in estimation."
+          },
+          "usd_estimate": {
+            "type": "number",
+            "title": "Usd Estimate",
+            "description": "Estimated USD cost given tokens and pricing table."
+          }
+        },
+        "type": "object",
+        "required": [
+          "provider",
+          "model",
+          "tokens_in",
+          "tokens_out",
+          "usd_estimate"
+        ],
+        "title": "EstimateResponse",
+        "description": "Estimated token usage and cost for a proposed call."
+      },
+      "FileData": {
+        "properties": {
+          "filename": {
+            "type": "string",
+            "title": "Filename",
+            "description": "Original filename."
+          },
+          "file_data": {
+            "type": "string",
+            "title": "File Data",
+            "description": "File data URI (data:application/pdf;base64,...)."
+          }
+        },
+        "type": "object",
+        "required": [
+          "filename",
+          "file_data"
+        ],
+        "title": "FileData",
+        "description": "File data specification."
+      },
+      "FilePart": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type",
+            "description": "Content type identifier.",
+            "default": "file"
+          },
+          "file": {
+            "$ref": "#/components/schemas/FileData"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "FilePart",
+        "description": "File content part for models with native file support."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ImagePart": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type",
+            "description": "Content type identifier.",
+            "default": "image_url"
+          },
+          "image_url": {
+            "$ref": "#/components/schemas/ImageUrl"
+          }
+        },
+        "type": "object",
+        "required": [
+          "image_url"
+        ],
+        "title": "ImagePart",
+        "description": "Image content part for vision models."
+      },
+      "ImageRequest": {
+        "properties": {
+          "provider": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provider",
+            "description": "Upstream provider.",
+            "default": "openrouter"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model",
+            "description": "Image model identifier, e.g. 'black-forest-labs/flux.2-pro'."
+          },
+          "prompt": {
+            "type": "string",
+            "title": "Prompt",
+            "description": "Image description."
+          },
+          "n": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "N",
+            "description": "Number of images to generate."
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Size",
+            "description": "Image size, e.g. '1024x1024'."
+          },
+          "quality": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quality",
+            "description": "Provider-specific quality tier."
+          },
+          "response_format": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Response Format",
+            "description": "'url' or 'b64_json', where the provider supports both."
+          },
+          "extra": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Extra",
+            "description": "Provider-specific options passed through unmodified."
+          },
+          "tags": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tags",
+            "description": "Optional analytics tags."
+          }
+        },
+        "type": "object",
+        "required": [
+          "model",
+          "prompt"
+        ],
+        "title": "ImageRequest",
+        "description": "Request payload for a dedicated image-generation model."
+      },
+      "ImageResponse": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "title": "Request Id",
+            "description": "Server-generated request correlation ID."
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider",
+            "description": "Resolved upstream provider used for the call."
+          },
+          "model_used": {
+            "type": "string",
+            "title": "Model Used",
+            "description": "Resolved model identifier used for the call."
+          },
+          "images": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Images",
+            "description": "Generated images as {'url': ...} or {'b64_json': ...} entries."
+          },
+          "usd_estimate": {
+            "type": "number",
+            "title": "Usd Estimate",
+            "description": "Cost in USD as reported upstream."
+          },
+          "latency_ms": {
+            "type": "integer",
+            "title": "Latency Ms",
+            "description": "End-to-end latency (ms)."
+          },
+          "routing": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Routing",
+            "description": "Routing attempts and outcomes."
+          }
+        },
+        "type": "object",
+        "required": [
+          "request_id",
+          "provider",
+          "model_used",
+          "images",
+          "usd_estimate",
+          "latency_ms",
+          "routing"
+        ],
+        "title": "ImageResponse",
+        "description": "Generated images and cost."
+      },
+      "ImageUrl": {
+        "properties": {
+          "url": {
+            "type": "string",
+            "title": "Url",
+            "description": "Image URL or data URI (data:image/png;base64,...)."
+          }
+        },
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "title": "ImageUrl",
+        "description": "Image URL specification."
+      },
+      "InputAudio": {
+        "properties": {
+          "data": {
+            "type": "string",
+            "title": "Data",
+            "description": "Base64-encoded audio data (without data URI prefix)."
+          },
+          "format": {
+            "type": "string",
+            "title": "Format",
+            "description": "Audio format: wav, mp3, ogg, flac, m4a, aac, pcm16, pcm24."
+          }
+        },
+        "type": "object",
+        "required": [
+          "data",
+          "format"
+        ],
+        "title": "InputAudio",
+        "description": "Audio data specification for audio input."
+      },
+      "JsonSchema": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "Name identifier for the schema."
+          },
+          "strict": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Strict",
+            "description": "When true, model is constrained to follow the schema exactly.",
+            "default": true
+          },
+          "schema": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Schema",
+            "description": "JSON Schema definition."
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "schema"
+        ],
+        "title": "JsonSchema",
+        "description": "JSON Schema definition for structured output."
+      },
+      "RerankRequest": {
+        "properties": {
+          "provider": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provider",
+            "description": "Upstream provider.",
+            "default": "openrouter"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model",
+            "description": "Rerank model identifier, e.g. 'cohere/rerank-4-fast'."
+          },
+          "query": {
+            "type": "string",
+            "title": "Query",
+            "description": "The query documents are scored against."
+          },
+          "documents": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "additionalProperties": true,
+                  "type": "object"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Documents",
+            "description": "Documents to score. Plain strings, or provider-specific records."
+          },
+          "top_n": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Top N",
+            "description": "Return only the top N results. Omit for all."
+          },
+          "tags": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tags",
+            "description": "Optional analytics tags."
+          }
+        },
+        "type": "object",
+        "required": [
+          "model",
+          "query",
+          "documents"
+        ],
+        "title": "RerankRequest",
+        "description": "Request payload for reranking documents against a query."
+      },
+      "RerankResponse": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "title": "Request Id",
+            "description": "Server-generated request correlation ID."
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider",
+            "description": "Resolved upstream provider used for the call."
+          },
+          "model_used": {
+            "type": "string",
+            "title": "Model Used",
+            "description": "Resolved model identifier used for the call."
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/RerankResult"
+            },
+            "type": "array",
+            "title": "Results",
+            "description": "Documents ordered most relevant first."
+          },
+          "tokens_in": {
+            "type": "integer",
+            "title": "Tokens In",
+            "description": "Tokens billed for the call."
+          },
+          "usd_estimate": {
+            "type": "number",
+            "title": "Usd Estimate",
+            "description": "Cost in USD as reported upstream."
+          },
+          "latency_ms": {
+            "type": "integer",
+            "title": "Latency Ms",
+            "description": "End-to-end latency (ms)."
+          },
+          "routing": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Routing",
+            "description": "Routing attempts and outcomes."
+          }
+        },
+        "type": "object",
+        "required": [
+          "request_id",
+          "provider",
+          "model_used",
+          "results",
+          "tokens_in",
+          "usd_estimate",
+          "latency_ms",
+          "routing"
+        ],
+        "title": "RerankResponse",
+        "description": "Reranked documents and cost."
+      },
+      "RerankResult": {
+        "properties": {
+          "index": {
+            "type": "integer",
+            "title": "Index",
+            "description": "Position of this document in the request's 'documents' list."
+          },
+          "relevance_score": {
+            "type": "number",
+            "title": "Relevance Score",
+            "description": "Relevance score; comparable only within one response."
+          },
+          "document": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Document",
+            "description": "Echoed document, when returned."
+          }
+        },
+        "type": "object",
+        "required": [
+          "index",
+          "relevance_score"
+        ],
+        "title": "RerankResult",
+        "description": "One scored document, in descending relevance order."
+      },
+      "ResponseFormat": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type",
+            "description": "Format type. Currently only 'json_schema' is supported.",
+            "default": "json_schema"
+          },
+          "json_schema": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/JsonSchema"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "JSON schema definition when type is 'json_schema'."
+          }
+        },
+        "type": "object",
+        "title": "ResponseFormat",
+        "description": "Response format specification for structured outputs."
+      },
+      "SessionDetail": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id",
+            "description": "Unique session identifier."
+          },
+          "project_id": {
+            "type": "string",
+            "title": "Project Id",
+            "description": "Project that owns this session."
+          },
+          "model_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Id",
+            "description": "Model used in this session."
+          },
+          "system_prompt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "System Prompt",
+            "description": "System prompt for this session."
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At",
+            "description": "ISO timestamp when the session was created."
+          },
+          "updated_at": {
+            "type": "string",
+            "title": "Updated At",
+            "description": "ISO timestamp when the session was last updated."
+          },
+          "messages": {
+            "items": {
+              "$ref": "#/components/schemas/SessionMessage"
+            },
+            "type": "array",
+            "title": "Messages",
+            "description": "All messages in this session."
+          }
+        },
+        "type": "object",
+        "required": [
+          "session_id",
+          "project_id",
+          "created_at",
+          "updated_at",
+          "messages"
+        ],
+        "title": "SessionDetail",
+        "description": "Full details of a conversation session including messages."
+      },
+      "SessionMessage": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id",
+            "description": "Unique message ID."
+          },
+          "role": {
+            "type": "string",
+            "title": "Role",
+            "description": "Role of the speaker: 'user', 'assistant', or 'system'."
+          },
+          "content": {
+            "type": "string",
+            "title": "Content",
+            "description": "Message content."
+          },
+          "reasoning": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reasoning",
+            "description": "Model reasoning (if available)."
+          },
+          "annotations": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Annotations",
+            "description": "Web search citations."
+          },
+          "images": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Images",
+            "description": "Generated images (for image generation models)."
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At",
+            "description": "ISO timestamp when the message was created."
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "role",
+          "content",
+          "created_at"
+        ],
+        "title": "SessionMessage",
+        "description": "A message within a conversation session."
+      },
+      "SpeechRequest": {
+        "properties": {
+          "provider": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provider",
+            "description": "Upstream provider.",
+            "default": "openrouter"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model",
+            "description": "TTS model identifier, e.g. 'deepgram/flux-tts'."
+          },
+          "input": {
+            "type": "string",
+            "title": "Input",
+            "description": "Text to synthesize."
+          },
+          "voice": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Voice",
+            "description": "Voice identifier. Provider-specific and usually required: a provider that has no default voice rejects the call without it, and names the voices it accepts in the error."
+          },
+          "response_format": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Response Format",
+            "description": "Audio container: 'mp3' or 'pcm'. Upstream defaults to 'pcm'.",
+            "default": "mp3"
+          },
+          "speed": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Speed",
+            "description": "Playback speed multiplier."
+          },
+          "tags": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tags",
+            "description": "Optional analytics tags."
+          }
+        },
+        "type": "object",
+        "required": [
+          "model",
+          "input"
+        ],
+        "title": "SpeechRequest",
+        "description": "Request payload for text-to-speech synthesis."
+      },
+      "SpeechResponse": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "title": "Request Id",
+            "description": "Server-generated request correlation ID."
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider",
+            "description": "Resolved upstream provider used for the call."
+          },
+          "model_used": {
+            "type": "string",
+            "title": "Model Used",
+            "description": "Resolved model identifier used for the call."
+          },
+          "audio_base64": {
+            "type": "string",
+            "title": "Audio Base64",
+            "description": "Base64-encoded audio payload."
+          },
+          "content_type": {
+            "type": "string",
+            "title": "Content Type",
+            "description": "MIME type of the decoded audio, e.g. 'audio/mpeg'."
+          },
+          "bytes": {
+            "type": "integer",
+            "title": "Bytes",
+            "description": "Decoded audio size in bytes."
+          },
+          "usd_estimate": {
+            "type": "number",
+            "title": "Usd Estimate",
+            "description": "Estimated cost. Speech responses carry no usage block upstream, so this is derived from the catalog price and the input length - see cost_source."
+          },
+          "cost_source": {
+            "type": "string",
+            "title": "Cost Source",
+            "description": "'upstream' when the provider reported a cost, 'estimated' when derived locally."
+          },
+          "latency_ms": {
+            "type": "integer",
+            "title": "Latency Ms",
+            "description": "End-to-end latency (ms)."
+          },
+          "routing": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Routing",
+            "description": "Routing attempts and outcomes."
+          }
+        },
+        "type": "object",
+        "required": [
+          "request_id",
+          "provider",
+          "model_used",
+          "audio_base64",
+          "content_type",
+          "bytes",
+          "usd_estimate",
+          "cost_source",
+          "latency_ms",
+          "routing"
+        ],
+        "title": "SpeechResponse",
+        "description": "Synthesized audio, returned base64-encoded.\n\nBase64 rather than raw bytes so the response carries the gateway's cost and\ncorrelation fields alongside the audio; a caller that wants the bytes\ndecodes `audio_base64`."
+      },
+      "TextPart": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type",
+            "description": "Content type identifier.",
+            "default": "text"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text",
+            "description": "Text content."
+          }
+        },
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "TextPart",
+        "description": "Text content part."
+      },
+      "TranscriptionRequest": {
+        "properties": {
+          "provider": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provider",
+            "description": "Upstream provider.",
+            "default": "openrouter"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model",
+            "description": "ASR model identifier, e.g. 'openai/whisper-1'."
+          },
+          "audio_base64": {
+            "type": "string",
+            "title": "Audio Base64",
+            "description": "Base64-encoded audio, without a data URI prefix."
+          },
+          "format": {
+            "type": "string",
+            "title": "Format",
+            "description": "Audio container: 'mp3', 'wav', 'ogg', 'flac', 'm4a'."
+          },
+          "language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Language",
+            "description": "ISO language hint, e.g. 'en'."
+          },
+          "prompt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prompt",
+            "description": "Optional decoding hint."
+          },
+          "tags": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tags",
+            "description": "Optional analytics tags."
+          }
+        },
+        "type": "object",
+        "required": [
+          "model",
+          "audio_base64",
+          "format"
+        ],
+        "title": "TranscriptionRequest",
+        "description": "Request payload for speech-to-text transcription."
+      },
+      "TranscriptionResponse": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "title": "Request Id",
+            "description": "Server-generated request correlation ID."
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider",
+            "description": "Resolved upstream provider used for the call."
+          },
+          "model_used": {
+            "type": "string",
+            "title": "Model Used",
+            "description": "Resolved model identifier used for the call."
+          },
+          "text": {
+            "type": "string",
+            "title": "Text",
+            "description": "Transcribed text."
+          },
+          "audio_seconds": {
+            "type": "number",
+            "title": "Audio Seconds",
+            "description": "Audio duration billed, in seconds."
+          },
+          "usd_estimate": {
+            "type": "number",
+            "title": "Usd Estimate",
+            "description": "Cost in USD as reported upstream."
+          },
+          "latency_ms": {
+            "type": "integer",
+            "title": "Latency Ms",
+            "description": "End-to-end latency (ms)."
+          },
+          "routing": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Routing",
+            "description": "Routing attempts and outcomes."
+          }
+        },
+        "type": "object",
+        "required": [
+          "request_id",
+          "provider",
+          "model_used",
+          "text",
+          "audio_seconds",
+          "usd_estimate",
+          "latency_ms",
+          "routing"
+        ],
+        "title": "TranscriptionResponse",
+        "description": "Transcribed text and cost."
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "VideoJob": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "title": "Request Id",
+            "description": "Server-generated request correlation ID."
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider",
+            "description": "Resolved upstream provider used for the call."
+          },
+          "model_used": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Used",
+            "description": "Resolved model identifier."
+          },
+          "job_id": {
+            "type": "string",
+            "title": "Job Id",
+            "description": "Upstream job identifier; poll with it."
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "'pending', 'in_progress', 'completed', 'failed', 'cancelled', or 'expired'."
+          },
+          "poll_url": {
+            "type": "string",
+            "title": "Poll Url",
+            "description": "Gateway URL to poll for this job."
+          },
+          "content_urls": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Content Urls",
+            "description": "Gateway download URLs, present once status is 'completed'."
+          },
+          "usd_estimate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Usd Estimate",
+            "description": "Cost in USD, reported upstream once the job finishes."
+          },
+          "error": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error",
+            "description": "Failure detail, when failed."
+          },
+          "latency_ms": {
+            "type": "integer",
+            "title": "Latency Ms",
+            "description": "Latency of this gateway call (ms), not of the generation."
+          }
+        },
+        "type": "object",
+        "required": [
+          "request_id",
+          "provider",
+          "job_id",
+          "status",
+          "poll_url",
+          "latency_ms"
+        ],
+        "title": "VideoJob",
+        "description": "A video-generation job.\n\nVideo generation is asynchronous: submitting returns a job in 'pending', and\nthe result is only available once polling reports 'completed'. The gateway\ndoes not poll on the caller's behalf - a generation runs for minutes."
+      },
+      "VideoRequest": {
+        "properties": {
+          "provider": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provider",
+            "description": "Upstream provider.",
+            "default": "openrouter"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model",
+            "description": "Video model identifier, e.g. 'google/veo-3.1-fast'."
+          },
+          "prompt": {
+            "type": "string",
+            "title": "Prompt",
+            "description": "Video description."
+          },
+          "duration": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration",
+            "description": "Duration in seconds."
+          },
+          "resolution": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolution",
+            "description": "e.g. '720p', '1080p'."
+          },
+          "aspect_ratio": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Aspect Ratio",
+            "description": "e.g. '16:9', '9:16', '1:1'."
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Size",
+            "description": "Explicit WIDTHxHEIGHT."
+          },
+          "seed": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seed",
+            "description": "Deterministic seed, where supported."
+          },
+          "generate_audio": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Generate Audio",
+            "description": "Generate an audio track."
+          },
+          "frame_images": {
+            "anyOf": [
+              {
+                "items": {},
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Frame Images",
+            "description": "Frames for image-to-video."
+          },
+          "input_references": {
+            "anyOf": [
+              {
+                "items": {},
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Input References",
+            "description": "Reference content for reference-guided generation."
+          },
+          "extra": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Extra",
+            "description": "Provider-specific options passed through unmodified."
+          },
+          "tags": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tags",
+            "description": "Optional analytics tags."
+          }
+        },
+        "type": "object",
+        "required": [
+          "model",
+          "prompt"
+        ],
+        "title": "VideoRequest",
+        "description": "Request payload to submit a video-generation job."
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8190",
+      "description": "Default server"
+    }
+  ]
+}

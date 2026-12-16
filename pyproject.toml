@@ -1,0 +1,35 @@
+[tool.poetry]
+name = "generative-gateway"
+version = "0.1.0"
+description = "One HTTP API in front of the models on OpenRouter, with a cost log for every call."
+authors = ["jatoran"]
+license = "MIT"
+readme = "README.md"
+package-mode = false
+
+[tool.poetry.dependencies]
+python = ">=3.10,<4.0"
+fastapi = "^0.115.0"
+uvicorn = {version = "^0.30.0", extras = ["standard"]}
+httpx = "^0.27.0"
+pydantic = "^2.8.0"
+python-dotenv = "^1.0.1"
+PyYAML = "^6.0.1"
+prometheus-client = "^0.21.0"
+rapidfuzz = "^3.9"
+opentelemetry-sdk = "^1.27"
+opentelemetry-exporter-otlp-proto-http = "^1.27"
+opentelemetry-instrumentation-fastapi = ">=0.48b0"
+opentelemetry-instrumentation-httpx = ">=0.48b0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.2.0"
+pytest-asyncio = "^0.23.8"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+# scripts/live_*.py make billed calls, so a bare `pytest` must not collect them.
+testpaths = ["tests"]
